@@ -1,0 +1,13 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thank You</title>
+    <link rel="stylesheet" href="{% static 'EventForm/style.css' %}">
+</head>
+<body>
+    <h2>Thank you for registering!</h2>
+    <p>We look forward to seeing you at the event.</p>
+    <a href="{% url 'register' %}">← Back to Registration</a>
+</body>
+</html>

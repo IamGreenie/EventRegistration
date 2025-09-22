@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Participants</title>
+    <link rel="stylesheet" href="{% static 'EventForm/style.css' %}">
+
+</head>
+<body>
+    <h1>Registered Participants</h1>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone Number</th>
+            <th>Session</th>
+            <th>Dietary Restrictions</th>
+            <th>Actions</th>
+        </tr>
+        {% for attendee in attendees %}
+        <tr>
+            <td>{{ attendee.full_name }}</td>
+            <td>{{ attendee.email }}</td>
+            <td>{{ attendee.phone_number }}</td>
+            <td>{{ attendee.session }}</td>
+            <td>{{ attendee.dietary_restrictions }}</td>
+            <td>
+                <a href="{% url 'attendee_edit' attendee.pk %}" class="btn edit-btn">Edit</a> |
+                <a href="{% url 'attendee_confirm_delete' attendee.pk %}" class="btn delete-btn">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

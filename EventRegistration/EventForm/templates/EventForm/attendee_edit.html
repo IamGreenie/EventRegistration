@@ -1,0 +1,19 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Participant</title>
+    <link rel="stylesheet" href="{% static 'EventForm/style.css' %}">
+
+</head>
+<body>
+    <h1>Edit Participant Info</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save Changes</button>
+    </form>
+    <a href="{% url 'attendee_list' %}">← Back to List</a>
+</body>
+</html>
